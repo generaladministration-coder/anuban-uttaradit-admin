@@ -73,10 +73,10 @@
       </button>
 
       <nav class="primary-nav" id="primaryNav" aria-label="เมนูหลัก">
-        <a href="#news" class="nav-link is-active">ข่าวประชาสัมพันธ์</a>
+        <a href="#home" class="nav-link is-active">หน้าแรก</a>
+        <a href="#news" class="nav-link">ข่าวประชาสัมพันธ์</a>
         <a href="#structure" class="nav-link">โครงสร้างบุคลากร</a>
         <a href="#divisions" class="nav-link">ขอบข่ายงาน 5 ฝ่าย</a>
-        <a href="#home" class="nav-link">หน้าแรก</a>
         <a href="#documents" class="nav-link">ดาวน์โหลดเอกสาร</a>
         <a href="#contact" class="nav-link nav-cta">ติดต่อสอบถาม</a>
       </nav>
@@ -84,6 +84,129 @@
   </header>
 
   <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <span class="shape-circle c1"></span>
+        <span class="shape-circle c2"></span>
+      </div>
+
+      <!-- Full-Width Official School Panoramic Banner (3:1) -->
+      <div class="container hero-banner-wrap reveal">
+        <div class="hero-media-card">
+          <img
+            src="assets/hero-campus.jpg"
+            alt="โรงเรียนอนุบาลอุตรดิตถ์ อาคารเรียนและตราสัญลักษณ์โรงเรียน"
+            class="hero-image"
+            id="heroImage"
+          />
+          <div class="hero-image-fallback" aria-hidden="true">
+            <svg viewBox="0 0 1200 400" class="campus-svg">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bae6fd"/>
+                  <stop offset="100%" stop-color="#f0f9ff"/>
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="400" fill="url(#skyGrad)"/>
+              <rect x="0" y="305" width="1200" height="95" fill="#d1fae5"/>
+              <rect x="300" y="130" width="600" height="180" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+              <polygon points="280,136 600,60 920,136" fill="#0284c7"/>
+              <rect x="550" y="210" width="100" height="100" fill="#0c4a6e" rx="6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-intro reveal">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            สีฟ้า–ขาว · มุ่งมั่นบริการ โปร่งใส ตรวจสอบได้
+          </div>
+          <h1>
+            กลุ่มงานบริหารทั่วไป<br />
+            <span class="text-sky hero-school-name">โรงเรียนอนุบาลอุตรดิตถ์</span>
+          </h1>
+          <p class="hero-lead">
+            ศูนย์กลางการประสานงาน สนับสนุน และให้บริการด้านธุรการ อาคารสถานที่
+            เทคโนโลยีสารสนเทศ กิจการนักเรียน และงานประชาสัมพันธ์ เพื่อเอื้อต่อการจัดการเรียนรู้ที่มีคุณภาพและปลอดภัย
+          </p>
+          <div class="hero-actions">
+            <a href="#documents" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              ดาวน์โหลดเอกสาร
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2Z" fill="currentColor"/></svg>
+              ติดต่อสอบถาม
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>5 ฝ่ายงาน</strong>
+              <span>โครงสร้างหลักตาม สพฐ.</span>
+            </div>
+            <div class="stat-box">
+              <strong>08.30 – 16.30 น.</strong>
+              <span>เปิดบริการจันทร์–ศุกร์</span>
+            </div>
+            <div class="stat-box">
+              <strong>055-411060</strong>
+              <span>ติดต่อสำนักงานโรงเรียน</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Services Strip -->
+    <section class="quick-services" aria-label="บริการด่วน">
+      <div class="container">
+        <div class="quick-grid">
+          <button type="button" class="quick-card reveal" data-division-open="saraban">
+            <span class="q-icon bg-sky">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17V4Zm2 4v2h12V8H6Zm0 4v2h8v-2H6Z" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3>งานธุรการและสารบรรณ</h3>
+              <p>รับ-ส่งหนังสือราชการ คำสั่ง และจัดเก็บเอกสาร</p>
+            </div>
+          </button>
+
+          <button type="button" class="quick-card reveal" data-open-request="ซ่อมแซมอาคารสถานที่">
+            <span class="q-icon bg-navy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 19 13.6 9.9a6.5 6.5 0 0 0-8.1-8.1l3.7 3.7-3 3-3.7-3.7a6.5 6.5 0 0 0 8.1 8.1l9.1 9.1a1.5 1.5 0 0 0 2.1 0l.9-.9a1.5 1.5 0 0 0 0-2.1Z" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3>แจ้งซ่อม / อาคารสถานที่</h3>
+              <p>ส่งคำร้องซ่อมบำรุงและดูแลความปลอดภัย</p>
+            </div>
+          </button>
+
+          <button type="button" class="quick-card reveal" data-open-request="ขอใช้ห้องประชุม / สถานที่">
+            <span class="q-icon bg-teal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14v10Z" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3>ขอใช้ห้องประชุม / สถานที่</h3>
+              <p>จองใช้ห้องโสตทัศนูปกรณ์และพื้นที่จัดกิจกรรม</p>
+            </div>
+          </button>
+
+          <a href="#documents" class="quick-card reveal">
+            <span class="q-icon bg-amber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 14-3.5-3.5 1.4-1.4L12 12.2V9h2v3.2l1.1-1.1 1.4 1.4L13 16Z" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3>ศูนย์ดาวน์โหลดแบบฟอร์ม</h3>
+              <p>รวมแบบฟอร์ม คำสั่ง และระเบียบที่ใช้งานบ่อย</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- News & Announcements -->
     <section class="section news-section-top" id="news">
       <div class="container">
@@ -221,129 +344,6 @@
         </div>
 
         <div class="divisions-grid" id="divisionsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-bg-shapes" aria-hidden="true">
-        <span class="shape-circle c1"></span>
-        <span class="shape-circle c2"></span>
-      </div>
-
-      <!-- Full-Width Official School Panoramic Banner (3:1) -->
-      <div class="container hero-banner-wrap reveal">
-        <div class="hero-media-card">
-          <img
-            src="assets/hero-campus.jpg"
-            alt="โรงเรียนอนุบาลอุตรดิตถ์ อาคารเรียนและตราสัญลักษณ์โรงเรียน"
-            class="hero-image"
-            id="heroImage"
-          />
-          <div class="hero-image-fallback" aria-hidden="true">
-            <svg viewBox="0 0 1200 400" class="campus-svg">
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#bae6fd"/>
-                  <stop offset="100%" stop-color="#f0f9ff"/>
-                </linearGradient>
-              </defs>
-              <rect width="1200" height="400" fill="url(#skyGrad)"/>
-              <rect x="0" y="305" width="1200" height="95" fill="#d1fae5"/>
-              <rect x="300" y="130" width="600" height="180" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
-              <polygon points="280,136 600,60 920,136" fill="#0284c7"/>
-              <rect x="550" y="210" width="100" height="100" fill="#0c4a6e" rx="6"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="container hero-intro reveal">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            สีฟ้า–ขาว · มุ่งมั่นบริการ โปร่งใส ตรวจสอบได้
-          </div>
-          <h1>
-            กลุ่มงานบริหารทั่วไป<br />
-            <span class="text-sky hero-school-name">โรงเรียนอนุบาลอุตรดิตถ์</span>
-          </h1>
-          <p class="hero-lead">
-            ศูนย์กลางการประสานงาน สนับสนุน และให้บริการด้านธุรการ อาคารสถานที่
-            เทคโนโลยีสารสนเทศ กิจการนักเรียน และงานประชาสัมพันธ์ เพื่อเอื้อต่อการจัดการเรียนรู้ที่มีคุณภาพและปลอดภัย
-          </p>
-          <div class="hero-actions">
-            <a href="#documents" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              ดาวน์โหลดเอกสาร
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2Z" fill="currentColor"/></svg>
-              ติดต่อสอบถาม
-            </a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-box">
-              <strong>5 ฝ่ายงาน</strong>
-              <span>โครงสร้างหลักตาม สพฐ.</span>
-            </div>
-            <div class="stat-box">
-              <strong>08.30 – 16.30 น.</strong>
-              <span>เปิดบริการจันทร์–ศุกร์</span>
-            </div>
-            <div class="stat-box">
-              <strong>055-411060</strong>
-              <span>ติดต่อสำนักงานโรงเรียน</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Services Strip -->
-    <section class="quick-services" aria-label="บริการด่วน">
-      <div class="container">
-        <div class="quick-grid">
-          <button type="button" class="quick-card reveal" data-division-open="saraban">
-            <span class="q-icon bg-sky">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17V4Zm2 4v2h12V8H6Zm0 4v2h8v-2H6Z" fill="currentColor"/></svg>
-            </span>
-            <div>
-              <h3>งานธุรการและสารบรรณ</h3>
-              <p>รับ-ส่งหนังสือราชการ คำสั่ง และจัดเก็บเอกสาร</p>
-            </div>
-          </button>
-
-          <button type="button" class="quick-card reveal" data-open-request="ซ่อมแซมอาคารสถานที่">
-            <span class="q-icon bg-navy">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 19 13.6 9.9a6.5 6.5 0 0 0-8.1-8.1l3.7 3.7-3 3-3.7-3.7a6.5 6.5 0 0 0 8.1 8.1l9.1 9.1a1.5 1.5 0 0 0 2.1 0l.9-.9a1.5 1.5 0 0 0 0-2.1Z" fill="currentColor"/></svg>
-            </span>
-            <div>
-              <h3>แจ้งซ่อม / อาคารสถานที่</h3>
-              <p>ส่งคำร้องซ่อมบำรุงและดูแลความปลอดภัย</p>
-            </div>
-          </button>
-
-          <button type="button" class="quick-card reveal" data-open-request="ขอใช้ห้องประชุม / สถานที่">
-            <span class="q-icon bg-teal">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14v10Z" fill="currentColor"/></svg>
-            </span>
-            <div>
-              <h3>ขอใช้ห้องประชุม / สถานที่</h3>
-              <p>จองใช้ห้องโสตทัศนูปกรณ์และพื้นที่จัดกิจกรรม</p>
-            </div>
-          </button>
-
-          <a href="#documents" class="quick-card reveal">
-            <span class="q-icon bg-amber">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 14-3.5-3.5 1.4-1.4L12 12.2V9h2v3.2l1.1-1.1 1.4 1.4L13 16Z" fill="currentColor"/></svg>
-            </span>
-            <div>
-              <h3>ศูนย์ดาวน์โหลดแบบฟอร์ม</h3>
-              <p>รวมแบบฟอร์ม คำสั่ง และระเบียบที่ใช้งานบ่อย</p>
-            </div>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -571,10 +571,10 @@
       <div class="footer-col">
         <h4>เมนูลัด</h4>
         <ul>
+          <li><a href="#home">หน้าแรก</a></li>
           <li><a href="#news">ข่าวประชาสัมพันธ์</a></li>
           <li><a href="#structure">โครงสร้างและบุคลากร</a></li>
           <li><a href="#divisions">ขอบข่ายงาน 5 ฝ่าย</a></li>
-          <li><a href="#home">หน้าแรก</a></li>
           <li><a href="#documents">ศูนย์ดาวน์โหลดเอกสาร</a></li>
         </ul>
       </div>
