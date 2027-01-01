@@ -731,6 +731,15 @@ code {
 }
 
 /* News */
+.news-section-top {
+  padding: 2.75rem 0 3.25rem;
+  border-bottom: 1px solid var(--sky-100);
+}
+
+.news-section-top .section-head {
+  margin-bottom: 1.75rem;
+}
+
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1758,6 +1767,9 @@ code {
   }
   .section {
     padding: 3.5rem 0;
+  }
+  .news-section-top {
+    padding: 2rem 0 2.5rem;
   }
   .modal-dialog {
     padding: 1.5rem;

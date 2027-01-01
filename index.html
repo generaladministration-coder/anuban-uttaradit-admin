@@ -73,10 +73,10 @@
       </button>
 
       <nav class="primary-nav" id="primaryNav" aria-label="เมนูหลัก">
-        <a href="#home" class="nav-link is-active">หน้าแรก</a>
-        <a href="#news" class="nav-link">ข่าวประชาสัมพันธ์</a>
-        <a href="#divisions" class="nav-link">ขอบข่ายงาน 5 ฝ่าย</a>
+        <a href="#news" class="nav-link is-active">ข่าวประชาสัมพันธ์</a>
         <a href="#structure" class="nav-link">โครงสร้างบุคลากร</a>
+        <a href="#home" class="nav-link">หน้าแรก</a>
+        <a href="#divisions" class="nav-link">ขอบข่ายงาน 5 ฝ่าย</a>
         <a href="#documents" class="nav-link">ดาวน์โหลดเอกสาร</a>
         <a href="#contact" class="nav-link nav-cta">ติดต่อสอบถาม</a>
       </nav>
@@ -84,6 +84,130 @@
   </header>
 
   <main id="main-content">
+    <!-- News & Announcements -->
+    <section class="section news-section-top" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ข่าวสารและประกาศ</span>
+            <h2>ข่าวประชาสัมพันธ์ล่าสุด</h2>
+            <p class="section-note" id="newsStatusNote">หมายเหตุ: รายการข่าวด้านล่างเป็นข้อมูลตัวอย่าง สามารถเชื่อมต่อ Google Sheets เพื่ออัปเดตข่าวอัตโนมัติได้ตามคู่มือ <code>GOOGLE_SHEETS_NEWS_GUIDE.md</code></p>
+          </div>
+          <div class="filter-pills" id="newsFilters" role="tablist" aria-label="หมวดข่าวสาร">
+            <button type="button" class="pill is-active" data-filter="all" role="tab" aria-selected="true">ทั้งหมด</button>
+            <button type="button" class="pill" data-filter="activity" role="tab" aria-selected="false">ข่าวกิจกรรม</button>
+            <button type="button" class="pill" data-filter="official" role="tab" aria-selected="false">ประกาศราชการ</button>
+            <button type="button" class="pill" data-filter="facility" role="tab" aria-selected="false">อาคารสถานที่</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Organization Structure & Personnel -->
+    <section class="section section-tinted" id="structure">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-kicker">การบริหารงาน</span>
+          <h2>โครงสร้างและบุคลากร</h2>
+          <p class="section-desc">
+            แผนผังสายการบังคับบัญชาและการประสานงานภายในกลุ่มงานบริหารทั่วไป โรงเรียนอนุบาลอุตรดิตถ์
+          </p>
+        </div>
+
+        <div class="org-chart reveal">
+          <!-- Level 1 -->
+          <div class="org-level">
+            <article class="org-node org-top">
+              <div class="org-avatar org-avatar-photo">
+                <img src="assets/director.jpg" alt="สิบเอกวัชชิระ บำรุงเกตุ ผู้อำนวยการโรงเรียนอนุบาลอุตรดิตถ์" loading="lazy" />
+              </div>
+              <span class="org-name">สิบเอกวัชชิระ บำรุงเกตุ</span>
+              <span class="org-role">ผู้อำนวยการโรงเรียนอนุบาลอุตรดิตถ์</span>
+            </article>
+          </div>
+
+          <div class="org-connector" aria-hidden="true"></div>
+
+          <!-- Level 2 -->
+          <div class="org-level">
+            <article class="org-node org-mid">
+              <div class="org-avatar org-avatar-photo">
+                <img src="assets/deputy-director.jpg" alt="นายอักฤทธิ์ ถนอมคุณ รองผู้อำนวยการกลุ่มบริหารทั่วไป" loading="lazy" />
+              </div>
+              <span class="org-name">นายอักฤทธิ์ ถนอมคุณ</span>
+              <span class="org-role">รองผู้อำนวยการกลุ่มบริหารทั่วไป</span>
+            </article>
+          </div>
+
+          <div class="org-connector" aria-hidden="true"></div>
+
+          <!-- Level 3 -->
+          <div class="org-level">
+            <article class="org-node org-lead">
+              <div class="org-avatar org-avatar-photo">
+                <img src="assets/head-admin.jpg" alt="ดร.วุฒิชัย แก้วบุญมา หัวหน้ากลุ่มงานบริหารทั่วไป" loading="lazy" />
+              </div>
+              <span class="org-name">ดร.วุฒิชัย แก้วบุญมา</span>
+              <span class="org-role">หัวหน้ากลุ่มงานบริหารทั่วไป</span>
+            </article>
+          </div>
+
+          <div class="org-connector-branch" aria-hidden="true"></div>
+
+          <!-- Level 4: 5 sub-units -->
+          <div class="org-branches">
+            <article class="org-branch-card">
+              <span class="branch-badge">ฝ่ายที่ 1</span>
+              <div class="org-branch-photo">
+                <img src="assets/head-admin.jpg" alt="ดร.วุฒิชัย แก้วบุญมา งานธุรการและสารบรรณ" loading="lazy" />
+              </div>
+              <h4>งานธุรการและสารบรรณ</h4>
+              <p>เจ้าหน้าที่ธุรการ / สารบรรณ</p>
+              <span class="org-branch-name">ดร.วุฒิชัย แก้วบุญมา</span>
+            </article>
+            <article class="org-branch-card">
+              <span class="branch-badge">ฝ่ายที่ 2</span>
+              <div class="org-branch-photo">
+                <img src="assets/staff-facility.jpg" alt="นายธีรานันท์กรณ์ ทรัพย์เมือง งานอาคารสถานที่" loading="lazy" />
+              </div>
+              <h4>งานอาคารสถานที่</h4>
+              <p>ผู้ดูแลอาคารและสภาพแวดล้อม</p>
+              <span class="org-branch-name">นายธีรานันท์กรณ์ ทรัพย์เมือง</span>
+            </article>
+            <article class="org-branch-card">
+              <span class="branch-badge">ฝ่ายที่ 3</span>
+              <div class="org-branch-photo">
+                <img src="assets/staff-it.jpg" alt="น.ส.เยาวน์ยศ ถีปรี งานเทคโนโลยีสารสนเทศ" loading="lazy" />
+              </div>
+              <h4>งานเทคโนโลยีสารสนเทศ</h4>
+              <p>เจ้าหน้าที่ IT / โสตทัศนูปกรณ์</p>
+              <span class="org-branch-name">น.ส.เยาวน์ยศ ถีปรี</span>
+            </article>
+            <article class="org-branch-card">
+              <span class="branch-badge">ฝ่ายที่ 4</span>
+              <div class="org-branch-photo">
+                <img src="assets/staff-student.jpg" alt="นางเตือนใจ ชารีวัลย์ งานกิจการนักเรียน" loading="lazy" />
+              </div>
+              <h4>งานกิจการนักเรียน</h4>
+              <p>รับนักเรียน / อาหารกลางวัน / อนามัย</p>
+              <span class="org-branch-name">นางเตือนใจ ชารีวัลย์</span>
+            </article>
+            <article class="org-branch-card">
+              <span class="branch-badge">ฝ่ายที่ 5</span>
+              <div class="org-branch-photo">
+                <img src="assets/staff-pr.jpg" alt="น.ส.จิระประภา สายญาติ งานประชาสัมพันธ์และชุมชน" loading="lazy" />
+              </div>
+              <h4>งานประชาสัมพันธ์และชุมชน</h4>
+              <p>สื่อสารองค์กร / ความสัมพันธ์ชุมชน</p>
+              <span class="org-branch-name">น.ส.จิระประภา สายญาติ</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="hero-bg-shapes" aria-hidden="true">
@@ -206,27 +330,6 @@
       </div>
     </section>
 
-    <!-- News & Announcements -->
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">ข่าวสารและประกาศ</span>
-            <h2>ข่าวประชาสัมพันธ์ล่าสุด</h2>
-            <p class="section-note" id="newsStatusNote">หมายเหตุ: รายการข่าวด้านล่างเป็นข้อมูลตัวอย่าง สามารถเชื่อมต่อ Google Sheets เพื่ออัปเดตข่าวอัตโนมัติได้ตามคู่มือ <code>GOOGLE_SHEETS_NEWS_GUIDE.md</code></p>
-          </div>
-          <div class="filter-pills" id="newsFilters" role="tablist" aria-label="หมวดข่าวสาร">
-            <button type="button" class="pill is-active" data-filter="all" role="tab" aria-selected="true">ทั้งหมด</button>
-            <button type="button" class="pill" data-filter="activity" role="tab" aria-selected="false">ข่าวกิจกรรม</button>
-            <button type="button" class="pill" data-filter="official" role="tab" aria-selected="false">ประกาศราชการ</button>
-            <button type="button" class="pill" data-filter="facility" role="tab" aria-selected="false">อาคารสถานที่</button>
-          </div>
-        </div>
-
-        <div class="news-grid" id="newsGrid"></div>
-      </div>
-    </section>
-
     <!-- 5 Core Divisions Section -->
     <section class="section section-tinted" id="divisions">
       <div class="container">
@@ -243,111 +346,8 @@
       </div>
     </section>
 
-    <!-- Organization Structure & Personnel -->
-    <section class="section" id="structure">
-      <div class="container">
-        <div class="section-head centered">
-          <span class="section-kicker">การบริหารงาน</span>
-          <h2>โครงสร้างและบุคลากร</h2>
-          <p class="section-desc">
-            แผนผังสายการบังคับบัญชาและการประสานงานภายในกลุ่มงานบริหารทั่วไป โรงเรียนอนุบาลอุตรดิตถ์
-          </p>
-        </div>
-
-        <div class="org-chart reveal">
-          <!-- Level 1 -->
-          <div class="org-level">
-            <article class="org-node org-top">
-              <div class="org-avatar org-avatar-photo">
-                <img src="assets/director.jpg" alt="สิบเอกวัชชิระ บำรุงเกตุ ผู้อำนวยการโรงเรียนอนุบาลอุตรดิตถ์" loading="lazy" />
-              </div>
-              <span class="org-name">สิบเอกวัชชิระ บำรุงเกตุ</span>
-              <span class="org-role">ผู้อำนวยการโรงเรียนอนุบาลอุตรดิตถ์</span>
-            </article>
-          </div>
-
-          <div class="org-connector" aria-hidden="true"></div>
-
-          <!-- Level 2 -->
-          <div class="org-level">
-            <article class="org-node org-mid">
-              <div class="org-avatar org-avatar-photo">
-                <img src="assets/deputy-director.jpg" alt="นายอักฤทธิ์ ถนอมคุณ รองผู้อำนวยการกลุ่มบริหารทั่วไป" loading="lazy" />
-              </div>
-              <span class="org-name">นายอักฤทธิ์ ถนอมคุณ</span>
-              <span class="org-role">รองผู้อำนวยการกลุ่มบริหารทั่วไป</span>
-            </article>
-          </div>
-
-          <div class="org-connector" aria-hidden="true"></div>
-
-          <!-- Level 3 -->
-          <div class="org-level">
-            <article class="org-node org-lead">
-              <div class="org-avatar org-avatar-photo">
-                <img src="assets/head-admin.jpg" alt="ดร.วุฒิชัย แก้วบุญมา หัวหน้ากลุ่มงานบริหารทั่วไป" loading="lazy" />
-              </div>
-              <span class="org-name">ดร.วุฒิชัย แก้วบุญมา</span>
-              <span class="org-role">หัวหน้ากลุ่มงานบริหารทั่วไป</span>
-            </article>
-          </div>
-
-          <div class="org-connector-branch" aria-hidden="true"></div>
-
-          <!-- Level 4: 5 sub-units -->
-          <div class="org-branches">
-            <article class="org-branch-card">
-              <span class="branch-badge">ฝ่ายที่ 1</span>
-              <div class="org-branch-photo">
-                <img src="assets/head-admin.jpg" alt="ดร.วุฒิชัย แก้วบุญมา งานธุรการและสารบรรณ" loading="lazy" />
-              </div>
-              <h4>งานธุรการและสารบรรณ</h4>
-              <p>เจ้าหน้าที่ธุรการ / สารบรรณ</p>
-              <span class="org-branch-name">ดร.วุฒิชัย แก้วบุญมา</span>
-            </article>
-            <article class="org-branch-card">
-              <span class="branch-badge">ฝ่ายที่ 2</span>
-              <div class="org-branch-photo">
-                <img src="assets/staff-facility.jpg" alt="นายธีรานันท์กรณ์ ทรัพย์เมือง งานอาคารสถานที่" loading="lazy" />
-              </div>
-              <h4>งานอาคารสถานที่</h4>
-              <p>ผู้ดูแลอาคารและสภาพแวดล้อม</p>
-              <span class="org-branch-name">นายธีรานันท์กรณ์ ทรัพย์เมือง</span>
-            </article>
-            <article class="org-branch-card">
-              <span class="branch-badge">ฝ่ายที่ 3</span>
-              <div class="org-branch-photo">
-                <img src="assets/staff-it.jpg" alt="น.ส.เยาวน์ยศ ถีปรี งานเทคโนโลยีสารสนเทศ" loading="lazy" />
-              </div>
-              <h4>งานเทคโนโลยีสารสนเทศ</h4>
-              <p>เจ้าหน้าที่ IT / โสตทัศนูปกรณ์</p>
-              <span class="org-branch-name">น.ส.เยาวน์ยศ ถีปรี</span>
-            </article>
-            <article class="org-branch-card">
-              <span class="branch-badge">ฝ่ายที่ 4</span>
-              <div class="org-branch-photo">
-                <img src="assets/staff-student.jpg" alt="นางเตือนใจ ชารีวัลย์ งานกิจการนักเรียน" loading="lazy" />
-              </div>
-              <h4>งานกิจการนักเรียน</h4>
-              <p>รับนักเรียน / อาหารกลางวัน / อนามัย</p>
-              <span class="org-branch-name">นางเตือนใจ ชารีวัลย์</span>
-            </article>
-            <article class="org-branch-card">
-              <span class="branch-badge">ฝ่ายที่ 5</span>
-              <div class="org-branch-photo">
-                <img src="assets/staff-pr.jpg" alt="น.ส.จิระประภา สายญาติ งานประชาสัมพันธ์และชุมชน" loading="lazy" />
-              </div>
-              <h4>งานประชาสัมพันธ์และชุมชน</h4>
-              <p>สื่อสารองค์กร / ความสัมพันธ์ชุมชน</p>
-              <span class="org-branch-name">น.ส.จิระประภา สายญาติ</span>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Document Download Center -->
-    <section class="section section-tinted" id="documents">
+    <section class="section" id="documents">
       <div class="container">
         <div class="section-head">
           <div>
@@ -392,7 +392,7 @@
     </section>
 
     <!-- Contact & Request Section -->
-    <section class="section" id="contact">
+    <section class="section section-tinted" id="contact">
       <div class="container">
         <div class="section-head centered">
           <span class="section-kicker">ช่องทางติดต่อ</span>
@@ -570,10 +570,10 @@
       <div class="footer-col">
         <h4>เมนูลัด</h4>
         <ul>
-          <li><a href="#home">หน้าแรก</a></li>
           <li><a href="#news">ข่าวประชาสัมพันธ์</a></li>
-          <li><a href="#divisions">ขอบข่ายงาน 5 ฝ่าย</a></li>
           <li><a href="#structure">โครงสร้างและบุคลากร</a></li>
+          <li><a href="#home">หน้าแรก</a></li>
+          <li><a href="#divisions">ขอบข่ายงาน 5 ฝ่าย</a></li>
           <li><a href="#documents">ศูนย์ดาวน์โหลดเอกสาร</a></li>
         </ul>
       </div>
