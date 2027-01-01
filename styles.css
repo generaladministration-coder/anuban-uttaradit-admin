@@ -1292,6 +1292,11 @@ code {
   align-items: start;
 }
 
+.contact-grid.contact-grid-single {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+
 .info-card,
 .form-card {
   background: var(--white);

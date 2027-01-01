@@ -770,12 +770,23 @@ function initModal() {
    Contact Form & Local Request Log
    ========================================================== */
 function jumpToRequest(topic) {
+  const formCol = document.querySelector('.contact-form-col');
+  const contactSection = document.getElementById('contact');
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: 'smooth' });
+  }
+  if (!formCol || formCol.hidden) {
+    showToast('ปิดรับแบบฟอร์มออนไลน์ชั่วคราว กรุณาติดต่อสำนักงานโทร 055-411060');
+    return;
+  }
   const select = $('#reqTopic');
-  if (topic && Array.from(select.options).some((o) => o.value === topic)) {
+  if (select && topic && Array.from(select.options).some((o) => o.value === topic)) {
     select.value = topic;
   }
-  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  setTimeout(() => $('#reqName').focus({ preventScroll: true }), 450);
+  setTimeout(() => {
+    const nameInput = $('#reqName');
+    if (nameInput) nameInput.focus({ preventScroll: true });
+  }, 450);
 }
 
 function getTickets() {
@@ -820,17 +831,25 @@ function renderTickets() {
 function initContactForm() {
   const form = $('#contactForm');
   const errBox = $('#formError');
+  const openBtn = $('#openRequestBtn');
+  const clearBtn = $('#clearTicketsBtn');
 
-  $('#openRequestBtn').addEventListener('click', () => jumpToRequest('ซ่อมแซมอาคารสถานที่'));
+  if (openBtn) {
+    openBtn.addEventListener('click', () => jumpToRequest('ซ่อมแซมอาคารสถานที่'));
+  }
   $$('[data-open-request]').forEach((btn) => {
     btn.addEventListener('click', () => jumpToRequest(btn.dataset.openRequest));
   });
 
-  $('#clearTicketsBtn').addEventListener('click', () => {
-    saveTickets([]);
-    renderTickets();
-    showToast('ล้างรายการคำร้องทดสอบเรียบร้อยแล้ว');
-  });
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      saveTickets([]);
+      renderTickets();
+      showToast('ล้างรายการคำร้องทดสอบเรียบร้อยแล้ว');
+    });
+  }
+
+  if (!form) return;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
