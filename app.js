@@ -310,10 +310,13 @@ function initNavigation() {
    ========================================================== */
 function initHeroImage() {
   const img = $('#heroImage');
-  if (!img) return;
-  img.addEventListener('error', () => {
-    img.style.display = 'none';
-  });
+  const card = img ? img.closest('.hero-media-card') : null;
+  if (!img || !card) return;
+  const showFallback = () => card.classList.add('is-fallback');
+  img.addEventListener('error', showFallback);
+  if (img.complete && img.naturalWidth === 0) {
+    showFallback();
+  }
 }
 
 /* ==========================================================
