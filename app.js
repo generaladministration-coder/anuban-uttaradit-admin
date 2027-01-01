@@ -329,14 +329,15 @@ function initHeroImage() {
    Google Sheets CSV Loader (News)
    ========================================================== */
 function parseCsv(text) {
+  const cleanText = String(text || '').replace(/^\uFEFF/, '');
   const rows = [];
   let row = [];
   let cell = '';
   let inQuotes = false;
 
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    const next = text[i + 1];
+  for (let i = 0; i < cleanText.length; i += 1) {
+    const ch = cleanText[i];
+    const next = cleanText[i + 1];
 
     if (inQuotes) {
       if (ch === '"' && next === '"') {
@@ -389,9 +390,15 @@ function normalizeCategory(raw) {
 function normalizeImageUrl(url) {
   const raw = String(url || '').trim();
   if (!raw) return '';
-  const match = raw.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  if (match && match[1]) {
-    return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+  // รองรับทั้งลิงก์แชร์ (/file/d/ID) และลิงก์อัปโหลดจาก Google Forms (open?id=ID หรือ uc?id=ID)
+  // ใช้ lh3.googleusercontent.com/d/ID โดยตรงเพื่อลดปัญหา redirect / การบล็อกรูปในเบราว์เซอร์
+  const fileMatch = raw.match(/drive\.google\.com\/file\/d\/([^/?&#]+)/);
+  if (fileMatch && fileMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${fileMatch[1]}=w1000`;
+  }
+  const idMatch = raw.match(/[?&]id=([^&#]+)/);
+  if (raw.includes('drive.google.com') && idMatch && idMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w1000`;
   }
   return raw;
 }
@@ -406,11 +413,12 @@ function mapSheetRowsToNews(csvText) {
   const idxId = colIndex(['id', 'รหัส']);
   const idxTimestamp = colIndex(['timestamp', 'ประทับเวลา']);
   const idxCategory = colIndex(['category', 'หมวด', 'หมวดหมู่', 'หมวดหมู่ข่าว']);
-  const idxDate = colIndex(['date', 'วันที่', 'วันที่เผยแพร่']);
+  const idxDate = colIndex(['date', 'วันที่', 'วันที่ข่าว', 'วันที่เผยแพร่']);
   const idxTitle = colIndex(['title', 'หัวข้อ', 'หัวข้อข่าว']);
-  const idxSummary = colIndex(['summary', 'สรุป', 'สรุปสั้น', 'ข้อความสรุป']);
-  const idxContent = colIndex(['content', 'รายละเอียด', 'เนื้อหา', 'รายละเอียดข่าว']);
-  const idxImage = colIndex(['image', 'img', 'รูป', 'รูปภาพ', 'ลิงก์รูป', 'ลิงก์รูปภาพ']);
+  const idxAuthor = colIndex(['author', 'ผู้ให้ข่าว', 'ผู้ส่งข่าว', 'ผู้โพสต์']);
+  const idxSummary = colIndex(['summary', 'สรุป', 'สรุปข่าว', 'สรุปสั้น', 'ข้อความสรุป']);
+  const idxContent = colIndex(['content', 'รายละเอียด', 'เนื้อหา', 'รายละเอียดข่าว', 'รายละเอียดสรุปข่าว']);
+  const idxImage = colIndex(['image', 'img', 'รูป', 'รูปภาพ', 'ภาพข่าว', 'ลิงก์รูป', 'ลิงก์รูปภาพ']);
   const idxStatus = colIndex(['status', 'สถานะ', 'publish', 'published', 'แสดง']);
 
   const items = [];
@@ -435,14 +443,20 @@ function mapSheetRowsToNews(csvText) {
           .map((line) => line.trim())
           .filter(Boolean)
       : [];
+    let summary = idxSummary >= 0 ? String(r[idxSummary] || '').trim() : '';
+    if (!summary && content.length > 0) {
+      const joined = content.join(' ');
+      summary = joined.length > 140 ? `${joined.slice(0, 140)}…` : joined;
+    }
 
     items.push({
       id: (idxId >= 0 ? String(r[idxId] || '').trim() : '') || `sheet-${i}`,
       category,
       tagLabel,
       date: dateVal,
+      author: idxAuthor >= 0 ? String(r[idxAuthor] || '').trim() : '',
       title,
-      summary: idxSummary >= 0 ? String(r[idxSummary] || '').trim() : '',
+      summary,
       content,
       image: idxImage >= 0 ? normalizeImageUrl(r[idxImage]) : '',
     });
@@ -467,7 +481,9 @@ async function loadNewsFromSheet() {
   }
 
   try {
-    const res = await fetch(NEWS_SHEET_CSV_URL.trim(), { cache: 'no-store' });
+    const baseUrl = NEWS_SHEET_CSV_URL.trim();
+    const fetchUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+    const res = await fetch(fetchUrl, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const csvText = await res.text();
     const sheetItems = mapSheetRowsToNews(csvText);
@@ -513,7 +529,7 @@ function renderNews() {
         </div>
         ${
           item.image
-            ? `<div class="news-thumb"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'" /></div>`
+            ? `<div class="news-thumb"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:180px;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'" /></div>`
             : ''
         }
         <div class="news-body">
@@ -696,11 +712,11 @@ function openNewsModal(id) {
   if (!item) return;
   openModal(`
     <span class="news-tag tag-${item.category}">${escapeHtml(item.tagLabel)}</span>
-    <p style="margin:.5rem 0 0; font-size:.86rem; color:#64748b;">${escapeHtml(item.date)}</p>
+    <p style="margin:.5rem 0 0; font-size:.86rem; color:#64748b;">${escapeHtml(item.date)}${item.author ? ` · โดย ${escapeHtml(item.author)}` : ''}</p>
     <h3 id="modalTitle" style="margin:.45rem 0 .8rem; font-size:1.3rem;">${escapeHtml(item.title)}</h3>
     ${
       item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-bottom:1rem;" onerror="this.style.display='none'" />`
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-bottom:1rem;" onerror="this.style.display='none'" />`
         : ''
     }
     <p style="color:#334155;">${escapeHtml(item.summary)}</p>
