@@ -735,6 +735,77 @@ code {
   color: var(--white);
 }
 
+/* e-Office GDCC Banner */
+.eoffice-banner-section {
+  padding: 2rem 0 0;
+  background: var(--white);
+}
+
+.eoffice-banner-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sky-200);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.eoffice-banner-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sky-500);
+  box-shadow: var(--shadow-md);
+}
+
+.eoffice-banner-link {
+  display: block;
+}
+
+.eoffice-banner-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.eoffice-banner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  background: var(--sky-50);
+  border-top: 1px solid var(--sky-100);
+}
+
+.eoffice-banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.eoffice-banner-info strong {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  color: var(--navy-900);
+}
+
+.eoffice-url {
+  font-size: 0.86rem;
+  color: var(--sky-700);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.eoffice-url:hover {
+  color: var(--navy-900);
+}
+
+.eoffice-btn {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
 /* News */
 .news-section-top {
   padding: 2.75rem 0 3.25rem;
@@ -1783,6 +1854,9 @@ code {
   }
   .section {
     padding: 3.5rem 0;
+  }
+  .eoffice-banner-section {
+    padding: 1.5rem 0 0;
   }
   .news-section-top {
     padding: 2rem 0 2.5rem;
