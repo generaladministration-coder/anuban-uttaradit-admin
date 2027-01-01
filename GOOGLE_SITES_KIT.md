@@ -18,7 +18,7 @@
    - ฟอนต์เนื้อหา (Body): `Sarabun`
 4. **โลโก้และรูปภาพประกอบที่เตรียมไว้ในโฟลเดอร์นี้**
    - รูปแบนเนอร์ส่วนหัว (Header Banner): อัปโหลดไฟล์ `assets/hero-campus.jpg`
-   - โลโก้ (Logo) และ Favicon: แนะนำใช้ **ไฟล์ตราโรงเรียนอนุบาลอุตรดิตถ์จริง (.png)** *(Google Sites รองรับ PNG/JPG ได้เสถียรกว่า SVG)*
+   - โลโก้ (Logo) และ Favicon: อัปโหลดไฟล์ `assets/school-logo.png` *(ไฟล์ PNG ใช้งานบน Google Sites ได้ทันที)*
 
 ---
 

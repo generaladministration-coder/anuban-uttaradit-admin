@@ -227,10 +227,20 @@ code {
 }
 
 .brand-logo {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 14px;
+  background: var(--white);
+  padding: 4px;
+  object-fit: contain;
+  border: 1px solid var(--sky-100);
   box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(8, 47, 73, 0.28);
 }
 
 .brand-text {
