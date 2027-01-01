@@ -1048,6 +1048,19 @@ code {
   border-radius: 999px;
 }
 
+.org-branch-name {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  background: var(--sky-50);
+  border: 1px solid var(--sky-100);
+  padding: 0.28rem 0.7rem;
+  border-radius: 10px;
+  line-height: 1.35;
+}
+
 .org-connector {
   width: 2px;
   height: 28px;
@@ -1463,7 +1476,7 @@ code {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.8fr 1fr;
+  grid-template-columns: 1.85fr 0.65fr 1fr;
   gap: 2.25rem;
   padding-bottom: 2.5rem;
 }
@@ -1480,7 +1493,12 @@ code {
   margin: 1rem 0 0;
   color: #bae6fd;
   font-size: 0.94rem;
-  max-width: 44ch;
+}
+
+@media (min-width: 1025px) {
+  .nowrap-desktop {
+    white-space: nowrap;
+  }
 }
 
 .footer-col h4 {
