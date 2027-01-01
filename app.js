@@ -3,6 +3,11 @@
    แก้ไขข่าวสาร ขอบข่ายงาน และรายการเอกสารได้จากส่วนนี้
    ========================================================== */
 
+// วางลิงก์ CSV จาก Google Sheets เพื่อดึงข่าวสารอัตโนมัติ
+// (ไฟล์ → แชร์ → เผยแพร่ไปยังเว็บ → เลือกชีตข่าว → รูปแบบ "ค่าที่คั่นด้วยเครื่องหมายจุลภาค (.csv)")
+// ดูวิธีตั้งค่าเพิ่มเติมได้ที่ไฟล์ GOOGLE_SHEETS_NEWS_GUIDE.md
+const NEWS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTNNXJ90MUyfWUJ57JAA-wpNS837fsc8IbnE5ZazSv6eECTvYmuddprAeSP7L-jjZFkX1joezO08yoK/pub?gid=470474241&single=true&output=csv';
+
 const NEWS_ITEMS = [
   {
     id: 'n1',
@@ -211,6 +216,7 @@ const STORAGE_FONT = 'anuban_utd_admin_font_v1';
 let currentNewsFilter = 'all';
 let currentDocCat = 'all';
 let currentDocQuery = '';
+let activeNewsItems = [...NEWS_ITEMS];
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -320,13 +326,182 @@ function initHeroImage() {
 }
 
 /* ==========================================================
+   Google Sheets CSV Loader (News)
+   ========================================================== */
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        cell += '"';
+        i += 1;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r' && next === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+      i += 1;
+    } else if (ch === '\n' || ch === '\r') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function normalizeCategory(raw) {
+  const v = String(raw || '').trim().toLowerCase();
+  if (v === 'official' || v.includes('ประกาศ') || v.includes('ราชการ')) {
+    return { category: 'official', tagLabel: 'ประกาศราชการ' };
+  }
+  if (v === 'facility' || v.includes('อาคาร') || v.includes('สถานที่') || v.includes('ซ่อม')) {
+    return { category: 'facility', tagLabel: 'อาคารสถานที่' };
+  }
+  return { category: 'activity', tagLabel: 'ข่าวกิจกรรม' };
+}
+
+function normalizeImageUrl(url) {
+  const raw = String(url || '').trim();
+  if (!raw) return '';
+  const match = raw.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (match && match[1]) {
+    return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+  }
+  return raw;
+}
+
+function mapSheetRowsToNews(csvText) {
+  const rows = parseCsv(csvText).filter((r) => r.some((c) => String(c).trim() !== ''));
+  if (rows.length < 2) return [];
+
+  const headers = rows[0].map((h) => String(h || '').trim().toLowerCase());
+  const colIndex = (names) => headers.findIndex((h) => names.some((n) => h === n));
+
+  const idxId = colIndex(['id', 'รหัส']);
+  const idxTimestamp = colIndex(['timestamp', 'ประทับเวลา']);
+  const idxCategory = colIndex(['category', 'หมวด', 'หมวดหมู่', 'หมวดหมู่ข่าว']);
+  const idxDate = colIndex(['date', 'วันที่', 'วันที่เผยแพร่']);
+  const idxTitle = colIndex(['title', 'หัวข้อ', 'หัวข้อข่าว']);
+  const idxSummary = colIndex(['summary', 'สรุป', 'สรุปสั้น', 'ข้อความสรุป']);
+  const idxContent = colIndex(['content', 'รายละเอียด', 'เนื้อหา', 'รายละเอียดข่าว']);
+  const idxImage = colIndex(['image', 'img', 'รูป', 'รูปภาพ', 'ลิงก์รูป', 'ลิงก์รูปภาพ']);
+  const idxStatus = colIndex(['status', 'สถานะ', 'publish', 'published', 'แสดง']);
+
+  const items = [];
+  for (let i = 1; i < rows.length; i += 1) {
+    const r = rows[i];
+    const status = idxStatus >= 0 ? String(r[idxStatus] || '').trim().toLowerCase() : '';
+    if (['false', '0', 'hide', 'draft', 'ซ่อน', 'ฉบับร่าง'].includes(status)) {
+      continue;
+    }
+
+    const title = idxTitle >= 0 ? String(r[idxTitle] || '').trim() : '';
+    if (!title) continue;
+
+    const { category, tagLabel } = normalizeCategory(idxCategory >= 0 ? r[idxCategory] : '');
+    const dateVal =
+      (idxDate >= 0 ? String(r[idxDate] || '').trim() : '') ||
+      (idxTimestamp >= 0 ? String(r[idxTimestamp] || '').trim().split(' ')[0] : '');
+    const contentRaw = idxContent >= 0 ? String(r[idxContent] || '').trim() : '';
+    const content = contentRaw
+      ? contentRaw
+          .split(/\r?\n|\|/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+      : [];
+
+    items.push({
+      id: (idxId >= 0 ? String(r[idxId] || '').trim() : '') || `sheet-${i}`,
+      category,
+      tagLabel,
+      date: dateVal,
+      title,
+      summary: idxSummary >= 0 ? String(r[idxSummary] || '').trim() : '',
+      content,
+      image: idxImage >= 0 ? normalizeImageUrl(r[idxImage]) : '',
+    });
+  }
+
+  // ถ้ามาจาก Google Forms (มีคอลัมน์ประทับเวลา) ให้เอาข่าวใหม่สุดขึ้นก่อน
+  if (idxTimestamp >= 0) {
+    items.reverse();
+  }
+
+  return items;
+}
+
+async function loadNewsFromSheet() {
+  const note = $('#newsStatusNote');
+  if (!NEWS_SHEET_CSV_URL || !NEWS_SHEET_CSV_URL.trim()) {
+    return;
+  }
+
+  if (note) {
+    note.textContent = 'กำลังโหลดข่าวสารล่าสุดจาก Google Sheets...';
+  }
+
+  try {
+    const res = await fetch(NEWS_SHEET_CSV_URL.trim(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const csvText = await res.text();
+    const sheetItems = mapSheetRowsToNews(csvText);
+
+    if (sheetItems.length > 0) {
+      activeNewsItems = sheetItems;
+      renderNews();
+      if (note) {
+        note.textContent = `เชื่อมต่อข่าวสารจาก Google Sheets แล้ว (${sheetItems.length} รายการ)`;
+      }
+    } else if (note) {
+      note.textContent = 'เชื่อมต่อ Google Sheets แล้ว แต่ยังไม่พบรายการข่าวที่เผยแพร่ (แสดงข่าวตัวอย่างแทน)';
+    }
+  } catch (err) {
+    console.warn('ไม่สามารถโหลดข่าวจาก Google Sheets ได้:', err);
+    if (note) {
+      note.textContent = 'ไม่สามารถเชื่อมต่อ Google Sheets ได้ในขณะนี้ (แสดงข่าวตัวอย่างชั่วคราว)';
+    }
+  }
+}
+
+/* ==========================================================
    News Rendering & Filter
    ========================================================== */
 function renderNews() {
   const grid = $('#newsGrid');
   const items = currentNewsFilter === 'all'
-    ? NEWS_ITEMS
-    : NEWS_ITEMS.filter((n) => n.category === currentNewsFilter);
+    ? activeNewsItems
+    : activeNewsItems.filter((n) => n.category === currentNewsFilter);
+
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">ยังไม่มีข่าวสารในหมวดหมู่นี้</div>';
+    return;
+  }
 
   grid.innerHTML = items
     .map(
@@ -336,6 +511,11 @@ function renderNews() {
           <span class="news-tag tag-${item.category}">${escapeHtml(item.tagLabel)}</span>
           <span class="news-date">${escapeHtml(item.date)}</span>
         </div>
+        ${
+          item.image
+            ? `<div class="news-thumb"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'" /></div>`
+            : ''
+        }
         <div class="news-body">
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.summary)}</p>
@@ -512,16 +692,23 @@ function closeModal() {
 window.closeModal = closeModal;
 
 function openNewsModal(id) {
-  const item = NEWS_ITEMS.find((n) => n.id === id);
+  const item = activeNewsItems.find((n) => n.id === id);
   if (!item) return;
   openModal(`
     <span class="news-tag tag-${item.category}">${escapeHtml(item.tagLabel)}</span>
     <p style="margin:.5rem 0 0; font-size:.86rem; color:#64748b;">${escapeHtml(item.date)}</p>
     <h3 id="modalTitle" style="margin:.45rem 0 .8rem; font-size:1.3rem;">${escapeHtml(item.title)}</h3>
+    ${
+      item.image
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-bottom:1rem;" onerror="this.style.display='none'" />`
+        : ''
+    }
     <p style="color:#334155;">${escapeHtml(item.summary)}</p>
-    <ul class="modal-list">
-      ${item.content.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
-    </ul>
+    ${
+      item.content.length > 0
+        ? `<ul class="modal-list">${item.content.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>`
+        : ''
+    }
     <div class="modal-actions">
       <button type="button" class="btn btn-primary" onclick="closeModal()">ปิดหน้าต่าง</button>
     </div>
@@ -692,6 +879,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroImage();
   renderNews();
   initNewsFilters();
+  loadNewsFromSheet();
   renderDivisions();
   renderDocuments();
   initDocControls();
